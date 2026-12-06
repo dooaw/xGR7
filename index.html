@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -38,11 +39,16 @@ h1{
 font-size:clamp(45px,10vw,100px);
 text-shadow:0 0 15px currentColor,0 0 40px currentColor;
 animation:float 2s infinite;
+white-space:nowrap;
 }
 
 h1 span{
 display:inline-block;
 animation:wave 1.5s infinite;
+}
+
+h1 .space{
+width:.35em;
 }
 
 h1 span:nth-child(2){animation-delay:.1s}
@@ -75,8 +81,12 @@ text-align:center;
 <div class="content">
 <h1>
 <span>H</span><span>i</span><span>,</span>
-<span> </span><span>I'M</span><span> </span><span>GR7</span>
+<span class="space">&nbsp;</span>
+<span>I'M</span>
+<span class="space">&nbsp;</span>
+<span>GR7</span>
 </h1>
+
 <p>WELCOME TO THE GR7 ZONE</p>
 </div>
 
