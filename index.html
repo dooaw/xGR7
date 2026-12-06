@@ -4,63 +4,116 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GR7</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
-margin:0;background:#020405;color:#00ff88;
-height:100vh;display:flex;align-items:center;
-justify-content:center;overflow:hidden;
+margin:0;
+background:#020405;
+color:#00ff88;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
 font-family:monospace;
 }
-canvas{position:fixed;inset:0;z-index:-1}
+
+canvas{
+position:fixed;
+inset:0;
+z-index:0;
+pointer-events:none;
+}
+
+.content{
+position:relative;
+z-index:1;
+text-align:center;
+padding:20px;
+}
+
 h1{
 font-size:clamp(45px,10vw,100px);
 text-shadow:0 0 15px currentColor,0 0 40px currentColor;
 animation:float 2s infinite;
 }
-h1 span{display:inline-block;animation:wave 1.5s infinite}
+
+h1 span{
+display:inline-block;
+animation:wave 1.5s infinite;
+}
+
 h1 span:nth-child(2){animation-delay:.1s}
 h1 span:nth-child(3){animation-delay:.2s}
 h1 span:nth-child(4){animation-delay:.3s}
 h1 span:nth-child(5){animation-delay:.4s}
 h1 span:nth-child(6){animation-delay:.5s}
 h1 span:nth-child(7){animation-delay:.6s}
-p{letter-spacing:5px;color:#aaffcc;text-align:center}
-@keyframes wave{50%{transform:translateY(-9px) skewX(-5deg)}}
-@keyframes float{50%{transform:scale(1.025)}}
+
+p{
+letter-spacing:5px;
+color:#aaffcc;
+text-align:center;
+}
+
+@keyframes wave{
+50%{transform:translateY(-9px) skewX(-5deg)}
+}
+
+@keyframes float{
+50%{transform:scale(1.025)}
+}
 </style>
 </head>
+
 <body>
+
 <canvas id="bg"></canvas>
-<div style="text-align:center">
+
+<div class="content">
 <h1>
 <span>H</span><span>i</span><span>,</span>
 <span> </span><span>I'M</span><span> </span><span>GR7</span>
 </h1>
 <p>WELCOME TO THE GR7 ZONE</p>
 </div>
+
 <script>
-let c=document.getElementById('bg'),x=c.getContext('2d');
+const c=document.getElementById('bg');
+const x=c.getContext('2d');
+
 let drops=[];
+let hue=120;
+
 function resize(){
-c.width=innerWidth;c.height=innerHeight;
+c.width=window.innerWidth;
+c.height=window.innerHeight;
 drops=Array(Math.ceil(c.width/16)).fill(0);
 }
-onresize=resize;resize();
-let hue=120;
+
+window.addEventListener('resize',resize);
+resize();
+
 function draw(){
 x.fillStyle='rgba(0,0,0,.12)';
 x.fillRect(0,0,c.width,c.height);
+
 x.fillStyle=`hsl(${hue} 100% 55%)`;
 x.font='16px monospace';
+
 drops.forEach((y,i)=>{
 x.fillText(Math.random()>.5?'1':'0',i*16,y*16);
 drops[i]=y*16>c.height&&Math.random()>.97?0:y+1;
 });
+
 requestAnimationFrame(draw);
 }
+
 setInterval(()=>hue=(hue+1)%360,100);
 draw();
 </script>
+
 </body>
 </html>
